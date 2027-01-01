@@ -3,7 +3,7 @@
 # Node must satisfy astro's engines (>=22.23.4) and match .nvmrc.
 
 # ---- base: node + the pnpm version pinned in package.json ("packageManager") ----
-FROM node:22.23.4@sha256:63538dfe497cc29dfafdda25ada09b46db68a3f4cc205abf1f5d6bf0913f3384 AS base
+FROM node:26.15.1@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS base
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
@@ -37,7 +37,7 @@ ENV PUBLIC_TURNSTILE_HANDLE_API=$PUBLIC_TURNSTILE_HANDLE_API
 RUN pnpm run build
 
 # ---- runtime: prod deps + dist, non-root ----
-FROM node:22.23.4-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d AS runtime
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS runtime
 
 ARG USERNAME=blog
 ARG USER_UID=1001
